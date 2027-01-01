@@ -71,24 +71,52 @@ def compare(before, after):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('before')
-    parser.add_argument('after')
+    from seo_audit import local
+    from seo_live import live
+    from seo_report import report
+    parser = argparse.ArgumentParser(description='Compare builds or audit one HTML export / HTTPS site.')
+    parser.add_argument('folders', nargs='*')
+    parser.add_argument('--audit')
+    parser.add_argument('--live')
+    parser.add_argument('--limit', type=int, default=5, choices=range(1, 51), metavar='1..50')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--html', type=Path)
     args = parser.parse_args()
+    if sum(map(bool, (args.audit, args.live, args.folders))) != 1:
+        parser.error('Choose BEFORE AFTER, --audit DIR or --live URL')
     try:
-        before, after = scan(args.before), scan(args.after)
+        if args.audit:
+            raw, count = local(args.audit)
+            summary = f'{count} HTML pages'
+        elif args.live:
+            raw, count = live(args.live, args.limit)
+            summary = f'{count} HTTPS pages'
+        else:
+            if len(args.folders) != 2:
+                parser.error('Expected BEFORE AFTER')
+            before, after = map(scan, args.folders)
+            raw = compare(before, after)
+            summary = f'{len(before)} -> {len(after)} pages'
+        rows = [dict(path=p, severity=s, issue=i) for p, s, i in raw]
+        if args.html:
+            with args.html.open('x', encoding='utf8') as out:
+                out.write(report(rows, summary))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
-    rows = [dict(path=p, severity=s, issue=i) for p, s, i in compare(before, after)]
     if args.json:
         print(json.dumps(rows, indent=2))
     else:
+        import sys
+        sys.stdout.reconfigure(errors='replace')
         for row in rows:
             print('{severity}: {path}  {issue}'.format(**row))
-        print(f'{len(before)} -> {len(after)} pages, {len(rows)} findings')
-    return int(any(row['severity'] == 'error' for row in rows))
+        print(f'{summary}, {len(rows)} findings')
+    if any(row['severity'] == 'error' for row in rows):
+        return 1
+    return 3 if any(row['severity'] == 'unknown' for row in rows) else 0
 
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
+

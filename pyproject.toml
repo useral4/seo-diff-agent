@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seo-diff-agent"
+version = "1.0.0"
+description = "Compare HTML builds and check SEO signals on a bounded sample of HTTPS pages"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["seo", "html", "audit", "codex"]
+
+[project.urls]
+Repository = "https://github.com/useral4/seo-diff-agent"
+Issues = "https://github.com/useral4/seo-diff-agent/issues"
+
+[project.scripts]
+seo-diff = "seo_diff:main"
+
+[tool.setuptools]
+py-modules = ["seo_diff", "seo_audit", "seo_live", "seo_report"]
