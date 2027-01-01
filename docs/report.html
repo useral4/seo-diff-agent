@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Diff Agent | 1 → 1 pages</title><style>
+*{box-sizing:border-box}body{background:#f5f6ef;color:#152f2c;font:16px/1.5 system-ui;margin:0 auto;padding:5vw;max-width:1180px}
+header,nav,article{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #b4c6be;padding-bottom:18px}
+h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.05em;line-height:1.04;margin-bottom:12px}
+p,time{color:#455b54}nav{margin:32px 0 16px;gap:8px}button{background:white;border:1px solid #c4d2c8;border-radius:6px;padding:12px;cursor:pointer;color:inherit;font-weight:bold}
+button[aria-pressed=true]{background:#153e37;color:white}
+article{background:white;border-bottom:1px solid #dde4dd;padding:20px;display:grid;grid-template-columns:110px 1fr 1.4fr;overflow-wrap:anywhere}
+strong{font-size:13px;text-transform:uppercase;letter-spacing:.06em}.error{color:#ad3020}.review{color:#805600}.unknown{color:#555c88}
+[hidden]{display:none}code{font:15px/1.5 Consolas,monospace}
+@media(max-width:680px){article{grid-template-columns:1fr;gap:6px}}
+@media print{nav{display:none}article{break-inside:avoid}}
+</style>
+<header><b>SEO Diff Agent / 1.0</b><time>2027-01-01 · 15:48 UTC</time></header>
+<h1>1 → 1 pages</h1><p>Review signals in the original HTML. Unknown means the check was incomplete.</p><nav><button data-key="all" aria-pressed="true">ALL · 3</button><button data-key="error" aria-pressed="false">ERROR · 2</button><button data-key="review" aria-pressed="false">REVIEW · 1</button><button data-key="unknown" aria-pressed="false">UNKNOWN · 0</button></nav><main><article class="error"><strong>error</strong><code>index.html</code><span>new_noindex</span></article><article class="error"><strong>error</strong><code>index.html</code><span>missing_title</span></article><article class="review"><strong>review</strong><code>index.html</code><span>canonical_changed</span></article></main><p id="empty">No findings in this selection.</p>
+<script>
+const buttons=document.querySelectorAll('button'), items=document.querySelectorAll('article');
+for(const b of buttons)b.onclick=()=>{
+ for(const a of buttons)a.setAttribute('aria-pressed',String(a===b));
+ for(const item of items)item.hidden=b.dataset.key!=='all'&&!item.classList.contains(b.dataset.key);
+ document.querySelector('#empty').hidden=!!document.querySelector('article:not([hidden])');
+};
+buttons[0].click();
+</script></html>

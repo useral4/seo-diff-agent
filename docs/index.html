@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Diff Agent — check HTML before deployment</title>
+<meta name="description" content="Compare two HTML builds locally and inspect SEO changes in a filterable report. Python 3.10+, no runtime dependencies.">
+<link rel="icon" href="logo.svg">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1140px,90%);background:#f5f6ef;color:#143d35;font:17px/1.6 system-ui}
+header,footer,nav,b{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between;padding:24px 0;border-bottom:1px solid #becdc6;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:5px}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:8vh 0}
+h1{font-size:clamp(48px,5.6vw,82px);line-height:1.02;letter-spacing:-.065em;margin:24px 0}p{max-width:48ch;color:#46605a}
+small,code{font:14px/1.6 Consolas,monospace}small{letter-spacing:.08em}
+aside{background:#143d35;color:white;border-radius:16px;padding:clamp(18px,3vw,40px);min-width:0}
+aside b{justify-content:space-between}aside div{border-top:1px solid #47675f;padding:18px 0}aside span{display:block;color:#c1fa83;font:14px/1.7 Consolas,monospace}
+aside a{display:inline-block;margin-top:18px;color:#143d35;background:#c1fa83;border-radius:6px;padding:12px 22px;text-decoration:none;font-weight:bold}
+section{border-top:1px solid #becdc6;padding:25px 0}section code{display:block;overflow-wrap:anywhere;padding:16px;background:#e4ebe1}
+footer{border-top:1px solid #becdc6;border-bottom:none;font-size:14px}
+@media(max-width:800px){main{display:block;padding:36px 0}aside{margin-top:32px}nav{font-size:15px}}
+</style>
+<header><b><img src="logo.svg" width="38" alt="">SEO Diff Agent</b><nav><a href="https://github.com/useral4/seo-diff-agent/blob/main/README.ru.md">По-русски</a><a href="https://github.com/useral4/seo-diff-agent">GitHub</a></nav></header>
+<main><div><small>PYTHON 3.10+ &nbsp; / &nbsp; MIT</small>
+<h1>Catch SEO changes before you deploy.</h1>
+<p>Compare two HTML builds on your machine. See which pages lost a title, changed canonical URLs or picked up a noindex directive.</p>
+<a href="#install">Install the CLI</a></div>
+<aside><b>Sample diff <small>index.html</small></b><br>
+<div><span>ERROR / 01</span>New noindex directive</div>
+<div><span>ERROR / 02</span>Page title removed</div>
+<div><span>REVIEW / 03</span>Canonical changed from / to /test</div>
+<a href="report.html">Explore the report →</a></aside></main>
+<section id="install"><b>Install from GitHub</b><p>Use a Python virtual environment with Git installed.</p>
+<code>python -m pip install git+https://github.com/useral4/seo-diff-agent.git@v1.0.0</code>
+<p>Replace the two paths with your HTML exports.</p>
+<code>seo-diff ./before ./after --html review.html</code></section>
+<footer>SEO Diff Agent · 1.0.0 <a href="https://github.com/useral4/seo-diff-agent/issues">Report a false positive</a></footer></html>

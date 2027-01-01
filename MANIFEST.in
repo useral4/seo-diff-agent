@@ -1,0 +1,4 @@
+include README.ru.md CHANGELOG.md field-notes.md
+recursive-include examples *.html
+include .agents/skills/seo-diff/SKILL.md
+include test_*.py
